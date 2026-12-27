@@ -1,0 +1,21 @@
+{
+  "name": "discord-dm-purge",
+  "version": "1.0.0",
+  "description": "Delete your own messages from a Discord DM or group DM, optionally before a given date.",
+  "type": "module",
+  "bin": {
+    "discord-dm-purge": "./discord-dm-purge.mjs"
+  },
+  "scripts": {
+    "start": "node discord-dm-purge.mjs"
+  },
+  "engines": {
+    "node": ">=18.3"
+  },
+  "keywords": [
+    "discord",
+    "cli",
+    "privacy"
+  ],
+  "author": "sele-nap"
+}
