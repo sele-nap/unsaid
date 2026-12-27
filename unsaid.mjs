@@ -14,7 +14,7 @@ const PROGRESS_EVERY = 25;
 // Default messages and replies. System messages (calls, pins...) can't be deleted.
 const DELETABLE_TYPES = new Set([0, 19]);
 
-const USAGE = `Usage: discord-dm-purge [CHANNEL_ID | URL] [--before YYYY-MM-DD | --all] [--dry | --run]
+const USAGE = `Usage: unsaid [CHANNEL_ID | URL] [--before YYYY-MM-DD | --all] [--dry | --run]
 
 Options:
   --before <date>  Only delete messages sent before this date (local midnight)
@@ -34,9 +34,19 @@ const COLORS = {
   grey: [108, 112, 134],
 };
 
+const ICONS = {
+  mauve: '🦇',
+  grey: '🌙',
+  green: '🍡',
+  peach: '🌸',
+  red: '🍜',
+  prompt: '🥮',
+};
+
 const paint = (color, text) =>
   `\x1b[38;2;${COLORS[color].join(';')}m${text}\x1b[0m`;
-const log = (text, color = 'mauve') => console.log(paint(color, `🦇 ${text}`));
+const log = (text, color = 'mauve') =>
+  console.log(paint(color, `${ICONS[color]} ${text}`));
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const toDay = (iso) => iso.slice(0, 10);
 
@@ -55,7 +65,7 @@ function prompt(question, { hidden = false } = {}) {
 
   return new Promise((resolve) => {
     let input = '';
-    stdout.write(paint('mauve', `🦇 ${question}`));
+    stdout.write(paint('mauve', `${ICONS.prompt} ${question}`));
 
     const onData = (chunk) => {
       const keys = chunk.replace(/\x1b\[[0-9;]*[~A-Za-z]/g, '');
@@ -336,7 +346,7 @@ async function purge({ client, channelId, userId, cutoff, run, shouldStop }) {
 
 async function countdown(shouldStop) {
   for (let s = COUNTDOWN_SECONDS; s > 0 && !shouldStop(); s--) {
-    const text = `\r🦇 Deleting for real in ${s}s... (Ctrl+C to cancel) `;
+    const text = `\r${ICONS.peach} Deleting for real in ${s}s... (Ctrl+C to cancel) `;
     process.stdout.write(paint('peach', text));
     await sleep(1000);
   }

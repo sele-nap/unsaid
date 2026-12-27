@@ -1,4 +1,6 @@
-# 🦇 discord-dm-purge
+# 🦇 unsaid
+
+_Take back what you said._
 
 A small Node.js CLI that deletes **your own messages** from a Discord DM or group DM, either all of them or only those sent before a given date.
 
@@ -28,34 +30,34 @@ No dependencies, just Node.
 ### Interactive
 
 ```sh
-node discord-dm-purge.mjs
+node unsaid.mjs
 ```
 
 ```
-🦇 Channel ID or URL:
-🦇 Only delete messages before a date? (YYYY-MM-DD, empty = all):
-🦇 Mode: [d]ry run or [r]un? (d):
-🦇 Token (hidden):
+🥮 Channel ID or URL:
+🥮 Only delete messages before a date? (YYYY-MM-DD, empty = all):
+🥮 Mode: [d]ry run or [r]un? (d):
+🥮 Token (hidden):
 ```
 
 ### With flags
 
 ```sh
 # Preview every message you sent before Christmas Eve
-node discord-dm-purge.mjs <CHANNEL_ID> --before 2026-12-24 --dry
+node unsaid.mjs <CHANNEL_ID> --before 2026-12-24 --dry
 
 # Delete all your messages
-node discord-dm-purge.mjs <CHANNEL_ID> --all --run
+node unsaid.mjs <CHANNEL_ID> --all --run
 ```
 
-| Option | Description |
-| --- | --- |
-| `<CHANNEL_ID>` | Channel ID, or the full URL `https://discord.com/channels/@me/<ID>` |
+| Option            | Description                                                               |
+| ----------------- | ------------------------------------------------------------------------- |
+| `<CHANNEL_ID>`    | Channel ID, or the full URL `https://discord.com/channels/@me/<ID>`       |
 | `--before <date>` | Only delete messages sent before this date (local midnight, `YYYY-MM-DD`) |
-| `--all` | Delete all your messages |
-| `--dry` | List matching messages without deleting anything |
-| `--run` | Delete matching messages |
-| `-h`, `--help` | Show help |
+| `--all`           | Delete all your messages                                                  |
+| `--dry`           | List matching messages without deleting anything                          |
+| `--run`           | Delete matching messages                                                  |
+| `-h`, `--help`    | Show help                                                                 |
 
 Real runs start with a 5 second countdown. Press `Ctrl+C` once to stop after the current message, twice to quit immediately.
 
@@ -63,7 +65,7 @@ Real runs start with a 5 second countdown. Press `Ctrl+C` once to stop after the
 
 ```sh
 npm link
-discord-dm-purge --help
+unsaid --help
 ```
 
 ## Finding the values
@@ -87,7 +89,7 @@ Log out of discord.com when you're done to invalidate the token.
 - On macOS, keep the computer awake during long runs:
 
   ```sh
-  caffeinate -i node discord-dm-purge.mjs <CHANNEL_ID> --all --run
+  caffeinate -i node unsaid.mjs <CHANNEL_ID> --all --run
   ```
 
 - If a run gets interrupted, just start it again: it only finds the messages that are left.
